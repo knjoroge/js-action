@@ -1,13 +1,26 @@
-name: 'Hello World'
-description: 'Greet someone and record the time'
+name: 'URL Health Check'
+description: 'Request a URL and fail if it does not return the status you expect.'
+
 inputs:
-  who-to-greet:  # id of input
-    description: 'Who to greet'
+  url:
+    description: 'The URL to check.'
     required: true
-    default: 'World'
+    default: 'https://example.com'
+  expected-status:
+    description: 'The HTTP status code that means healthy.'
+    required: false
+    default: '200'
+  timeout-ms:
+    description: 'Give up after this many milliseconds.'
+    required: false
+    default: '5000'
+
 outputs:
-  time: # id of output
-    description: 'The time we greeted you'
+  status:
+    description: 'The HTTP status code that came back.'
+  duration-ms:
+    description: 'How long the request took, in milliseconds.'
+
 runs:
-  using: 'node12'
+  using: 'node20'
   main: 'index.js'
