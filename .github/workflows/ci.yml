@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run tests
+        run: npm test
+
+      # Prove the action works by running it on itself.
+      - name: Self-test the action
+        uses: ./
+        with:
+          url: 'https://example.com'
+          expected-status: '200'
