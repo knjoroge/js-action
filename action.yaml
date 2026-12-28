@@ -22,5 +22,5 @@ outputs:
     description: 'How long the request took, in milliseconds.'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'index.js'
